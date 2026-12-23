@@ -208,7 +208,7 @@ Number of logs remaining: **1,066**
 
 By decoding some of the hex (especially the longer ones) from the DNS queries which contains `aerisxsecmercancia.com`, we can find the following snippet of data:
 
-`599a0120d49033ae0a6361742046696e616c5f706c616e2e7064660a.aerisxsecmercancia.com -> Y Ô3® cat Final_plan.pdf`
+`599a0120d49033ae0a6361742046696e616c5f706c616e2e7064660a.aerisxsecmercancia.com -> Y\x01 Ô3® cat Final_plan.pdf`
 
 So, it seems like a `.pdf` file is being exfiltrated through DNS queries with the file name being `Final_plan.pdf`, then our next step would be recovering `Final_plan.pdf` with yet another parser.
 
@@ -259,7 +259,7 @@ Solution (Flag 6)
 
 In Question 4, when we decoded one of the DNS queries, we got the following result.
 
-`Y Ô3® cat Final_plan.pdf`
+`Y\x01 Ô3® cat Final_plan.pdf`
 
 Note the word `cat` in the decoded data, this is a obviously a Unix command.
 
